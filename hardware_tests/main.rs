@@ -36,7 +36,7 @@ fn main() {
                 }
                 else {
                     println!("Running {}", selection);
-                    let test = tests.get_mut(tests.keys().nth(selection as usize).unwrap()()).unwrap();
+                    let test = tests.get_mut(tests.keys().nth(selection as usize).unwrap()).unwrap();
                     test();
                     println!("Done");
                 }
