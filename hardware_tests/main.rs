@@ -14,8 +14,9 @@ fn main() {
     tests.insert("Camera".to_string(), Box::new(cam_test));
 
     let stop_flag = Arc::new(AtomicBool::new(false));
+    let stop_flag_clone = stop_flag.clone();
     ctrlc::set_handler(move || {
-        stop_flag.store(true, std::sync::atomic::Ordering::SeqCst);
+        stop_flag_clone.store(true, std::sync::atomic::Ordering::SeqCst);
     });
 
     while stop_flag.load(std::sync::atomic::Ordering::SeqCst) {
@@ -36,7 +37,8 @@ fn main() {
                 }
                 else {
                     println!("Running {}", selection);
-                    let test = tests.get(tests.keys().nth(selection as usize).unwrap()).unwrap();
+                    let key = tests.keys().nth(selection as usize).cloned().unwrap();
+                    let test = tests.get_mut(&key).unwrap();
                     test();
                     println!("Done");
                 }
