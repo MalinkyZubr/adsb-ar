@@ -3,6 +3,13 @@ name = "adsb-ar"
 version = "0.1.0"
 edition = "2024"
 
+[[bin]]
+name = "hardware-tests"
+path = "hardware_tests/main.rs"
+test = false
+bench = false
+
+
 [[embedded]]
 name = "device"
 path = "src/dev/main.rs"
@@ -22,4 +29,5 @@ mpu6050 = "0.1.6"
 mmc56x3 = "0.2.0"
 embedded-hal = "1.0.0"
 async-trait = "0.1.92"
+ctrlc = "3.5.4"
 
