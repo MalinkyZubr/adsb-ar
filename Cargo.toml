@@ -3,6 +3,10 @@ name = "adsb-ar"
 version = "0.1.0"
 edition = "2024"
 
+[[embedded]]
+name = "device"
+path = "src/dev/main.rs"
+
 [dependencies]
 logging = "0.1.0"
 reqwest = { version = "0.13.5", features = ["json"] }

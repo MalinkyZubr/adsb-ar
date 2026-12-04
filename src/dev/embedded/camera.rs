@@ -29,7 +29,7 @@ impl ExternalCallback for Callback {
 }
 
 
-pub fn main() {
+pub fn cam_test() {
     let libcam = LibCamClient::new();
     let h264 = StreamParams { width: 1920, height: 1080, format: StreamFormat::STREAM_FORMAT_H264, framerate: 30 };
     libcam.client.setupH264(&h264, 30, &"main".to_owned(), &"4mbps".to_owned());

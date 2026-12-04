@@ -1,3 +1,3 @@
-mod embedded;
-mod comm;
+pub mod embedded;
+pub mod comm;
 mod main;
